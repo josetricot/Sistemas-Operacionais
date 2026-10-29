@@ -1,0 +1,3 @@
+Escolhi uma versão do fedora kde plasma (ví que é excelente para jogos).
+Ao iniciar o Linux Fedora, verifiquei a versão e tentei o update com o comando correto para esse tipo de versão que é sudo dnf upgrade (mesma coisa que o sudo apt update, muda as dependências porque o tipo de pacote é diferente do Debian, Ubuntu e Mint).
+Depois de instalado ele insistia em abrir o cd de instalação, então desliguei a máquina virtual e no virtual box em conf. armazenamento removi o disco do drive virtual.

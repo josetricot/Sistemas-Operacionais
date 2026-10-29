@@ -1,0 +1,9 @@
+01 – Instalação do LINUX (Qualquer Distro) em Máquina Virtual
+Crie uma máquina virtual (VM) utilizando o VirtualBox e realize a instalação do sistema operacional Linux.
+
+Após a instalação do sistema operacional:
+
+atualize todos os pacotes do sistema;
+configure um usuário administrador;
+verifique a conectividade com a Internet;
+Ao final da atividade, apresente evidências da instalação por meio de capturas de tela do sistema em funcionamento e do terminal exibindo a versão instalada.

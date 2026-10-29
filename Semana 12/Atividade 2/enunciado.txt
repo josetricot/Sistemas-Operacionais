@@ -1,0 +1,6 @@
+02 – Gerenciamento de Discos e Sistemas de Arquivos
+Adicione um novo disco virtual de 100 MB à máquina virtual criada. Identifique o novo dispositivo reconhecido pelo sistema operacional, crie uma partição ocupando toda a capacidade disponível e formate-a utilizando o sistema de arquivos NTFS (windows).
+
+Em seguida, crie um ponto de montagem em /mnt/disco, monte a partição recém-criada e verifique se ela está corretamente disponível para utilização.
+
+Desafio (opcional): Configure o sistema para que a partição seja montada automaticamente durante a inicialização do Ubuntu por meio do arquivo /etc/fstab.

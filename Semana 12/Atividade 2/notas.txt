@@ -1,0 +1,1 @@
+Para o exercício dois em armazenamento adicionei o disco rígido no formato VDI de 100MB e anexei na máquina (botão escolher).
