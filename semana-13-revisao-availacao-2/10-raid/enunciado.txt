@@ -1,0 +1,11 @@
+Fórum Público para Compartilhamento da Atividade da Semana 13 - RAID
+Faça uma Análise das situações e justifique suas respostas:
+Situação 1: Uma empresa deseja obter o máximo desempenho e capacidade de armazenamento, sem preocupação com a perda de dados. Qual RAID seria mais indicado?
+
+Situação 2: Um escritório precisa manter uma cópia idêntica dos dados em outro disco, garantindo continuidade caso um dos discos apresente falha. Qual RAID seria adequado?
+
+Situação 3: Um servidor possui cinco discos e precisa continuar funcionando mesmo que um deles apresente falha. Considerando a necessidade de utilizar paridade distribuída de blocos entre os discos, qual nível de RAID é o mais indicado? 
+
+Situação 4: Um banco de dados exige alto desempenho e redundância, utilizando quatro discos. Qual RAID seria uma boa escolha?
+
+Observação: Estudar RAID 6 e 1+0. 

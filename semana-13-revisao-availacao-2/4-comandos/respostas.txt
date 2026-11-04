@@ -1,0 +1,37 @@
+vmstat –s 
+
+Captura%20de%20tela%202026-11-01%20102226.png
+
+Exibe um resumo estatístico detalhado (em formato de tabela/lista) sobre o uso de memória RAM, paginação, troca (swap), interrupções e atividade geral do sistema desde o último boot, em formato de lista.
+
+cat /proc/meminfo  
+
+Captura%20de%20tela%202026-11-01%20102416.png
+
+Lê e exibe o conteúdo do arquivo virtual /proc/meminfo.
+Mostra em tempo real informações completas e detalhadas sobre a memória do sistema, como o total de memória RAM física (MemTotal), memória livre (MemFree), memória em cache, buffers, e o uso de memória swap (SwapTotal e SwapFree).
+
+cat /proc/cpuinfo  
+
+Captura%20de%20tela%202026-11-01%20102731.png
+
+Lê e exibe o arquivo virtual /proc/cpuinfo.
+Apresenta dados técnicos sobre a CPU (processador) da máquina. Para cada núcleo listado, ele mostra o modelo, a fabricante (vendor_id), a velocidade de clock (cpu MHz), o tamanho do cache (cache size), a arquitetura e as instruções suportadas.
+
+ls /proc 
+
+Captura%20de%20tela%202026-11-01%20102831.png
+
+Lista o conteúdo do diretório /proc.
+O /proc não é uma pasta comum no HD; é um sistema de arquivos virtual (procfs) criado dinamicamente pelo kernel do Linux. Ele contém arquivos de status do sistema e pastas numeradas com o ID de cada processo (PID) que está em execução no momento. Rodar ls /proc permite ver todos esses processos ativos e os arquivos de controle do kernel.
+
+Comando para visualizar a memória disponível: free
+
+Captura%20de%20tela%202026-11-01%20103049.png
+
+Comando para verificar o IP do sistema: ip a
+
+Captura%20de%20tela%202026-11-01%20103156.png
+
+Comando para verificar o tempo de funcionamento do sistema: uptime
+Captura%20de%20tela%202026-11-01%20103244.png

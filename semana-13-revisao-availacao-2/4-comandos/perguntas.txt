@@ -1,0 +1,15 @@
+Fórum Público para Compartilhamento da Atividade da Semana 13 - Comandos
+No servidor aula.inf.poa.ifrs.edu.br,  Execute e descreva o que é possível observar na saída dos seguintes comandos:
+vmstat –s 
+
+cat /proc/meminfo  
+
+cat /proc/cpuinfo  
+
+ls /proc 
+
+Comando para visualizar a memória disponível: _______________________
+
+Comando para verificar o IP do sistema: ____________________________
+
+Comando para verificar o tempo de funcionamento do sistema: __________

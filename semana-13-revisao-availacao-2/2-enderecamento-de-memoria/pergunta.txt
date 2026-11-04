@@ -1,0 +1,11 @@
+Fórum Público para Compartilhamento da Atividade da Semana 13 - Endereçamento de Memória
+Endereçamento Lógico e Físico
+Com relação ao endereçamento lógico e físico, utilize V para as afirmações VERDADEIRAS e F para as FALSAS.
+
+(____) Endereços lógicos são aqueles utilizados nos processos.
+
+(____) Os endereços físicos são utilizados no barramento do sistema.
+
+(____) A conversão é feita de endereços físicos para lógicos.
+
+(____) A conversão entre endereços lógicos e físicos é feita por software específico conhecido como MMU.

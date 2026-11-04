@@ -1,0 +1,30 @@
+Fórum Público para Compartilhamento da Atividade da Semana 13 - Fragmentação de Memória
+Alocação Worst-fit
+Considere um alocador de memória utilizando a estratégia Worst-fit, com 1 GB de RAM (1.024 MB), onde cada bloco possui 50 MB. Apresente a evolução da ocupação da memória para a sequência de alocações e liberações abaixo, identificando as alocações A1, A2, A3, A4, A5 e A6.
+
+Operações
+a) Alocar A1 – 300 MB
+b) Alocar A2 – 300 MB
+c) Alocar A3 – 250 MB
+d) Liberar A2
+e) Liberar A1
+f) Alocar A4 – 100 MB
+g) Alocar A5 – 40 MB
+h) Alocar A6 – 150 MB
+
+Evolução da memória
+a) ________________________________________________
+
+b) ________________________________________________
+
+c) ________________________________________________
+
+d) ________________________________________________
+
+e) ________________________________________________
+
+f) ________________________________________________
+
+g) ________________________________________________
+
+h) ________________________________________________

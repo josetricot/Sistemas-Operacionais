@@ -1,0 +1,9 @@
+Fórum Público para Compartilhamento da Atividade da Semana 13 - Memória Virtual
+Memória Virtual
+Com relação ao mecanismo de memória virtual, utilize V para as afirmações VERDADEIRAS e F para as FALSAS.
+
+(____) Quando um programa acessa uma página mapeada no espaço de memória virtual, mas que não foi carregada na memória física do computador, ocorre uma interrupção de falta de página (page-fault).
+
+(____) Normalmente as memórias mais rápidas (registradores, cache) têm menor capacidade, são mais caras e consomem menos energia que memórias mais lentas, como a RAM e o disco.
+
+(____) A tradução de endereços virtuais em físicos é feita por hardware, geralmente implementado na CPU e conhecido como MMU (Memory Management Unit).

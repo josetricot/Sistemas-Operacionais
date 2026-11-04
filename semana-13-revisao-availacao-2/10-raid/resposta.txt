@@ -1,0 +1,24 @@
+Situação 1
+
+RAID 0 (Striping/Fatiamento).
+Este nível de RAID foca-se exclusivamente em distribuir ou "fatiar" (striping) os dados entre os discos físicos. Isto permite somar as capacidades de armazenamento e as velocidades de acesso, garantindo o máximo desempenho. Como não armazena dados de segurança (sem redundância), se um disco avariar, toda a informação é perdida.
+
+
+Situação 2
+
+RAID 1 (Espelhamento).
+O RAID 1 faz exatamente o que o escritório precisa: cria uma réplica exata (espelhamento) do conteúdo num segundo disco. Desta forma, se um disco apresentar uma falha, o sistema continua a operar normalmente utilizando a cópia intacta do outro disco.
+
+
+
+Situação 3
+
+RAID 5.
+A palavra-chave aqui é paridade distribuída. O RAID 5 distribui uniformemente tanto os dados como a informação de paridade pelos cinco discos. Graças a essa paridade, se um disco falhar, o sistema consegue reconstruir a informação perdida usando os dados matemáticos armazenados nos discos restantes, mantendo o servidor a funcionar.
+
+
+
+Situação 4
+
+Configuração híbrida RAID 0+1 (ou RAID 10).
+Como o banco de dados exige alto desempenho e segurança ao mesmo tempo, e possui quatro discos, a melhor escolha é unir as duas tecnologias. A controladora associa o espelhamento do RAID 1 (redundância para não perder dados) aos conjuntos de discos em RAID 0 (fatiamento para máxima velocidade).

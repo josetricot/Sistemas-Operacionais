@@ -1,0 +1,30 @@
+Como ocorre o uso da CPU e quando um processo perde o processador
+
+Escalonamento Cooperativo: A tarefa em execução permanece no processador tanto tempo quanto possível. O processo só perde o processador (liberta a CPU) se terminar a sua execução, se solicitar uma operação de entrada/saída (I/O) ou se o libertar explicitamente de forma voluntária.
+
+Escalonamento Preemptivo: O Sistema Operativo tem o controlo total. Uma tarefa perde o processador forçosamente caso termine o seu tempo limite atribuído (*quantum*), se executar uma chamada de sistema, ou se ocorrer uma interrupção que acorde uma tarefa mais prioritária. A cada interrupção, o escalonador reavalia as tarefas prontas e decide quem ocupa a CPU.
+
+
+Vantagens e Desvantagens
+
+Cooperativo:
+Vantagens: Menor número de trocas de contexto, o que significa menos desperdício de processamento com a gestão do sistema.
+Desvantagens: Se um processo entrar em *loop* infinito ou for muito pesado, pode monopolizar a CPU e bloquear o sistema inteiro.
+
+Preemptivo:
+Vantagens: Distribui melhor o uso do processador, proporcionando tempos de resposta muito melhores para aplicações interativas e garantindo justiça.
+Desvantagens: Causa um aumento no número de trocas de contexto, o que gera alguma sobrecarga (overhead) para o sistema.
+
+
+Exemplos de Algoritmos
+
+Cooperativos: FCFS (First-Come, First Served) e SJF (Shortest Job First).
+
+Preemptivos: Round-Robin (RR) e SRTF (Shortest Remaining Time First).
+
+
+Modelo mais adequado para sistemas multitarefa modernos
+
+O modelo preemptivo é claramente o mais adequado (e é o que a maioria dos sistemas operativos de uso geral utiliza atualmente).
+
+Em sistemas modernos, os utilizadores correm dezenas de aplicações ao mesmo tempo (navegador, música, editor de texto, etc.). O escalonamento preemptivo é fundamental porque garante a responsividade do sistema. Ele impede que uma única aplicação "congele" o computador inteiro, assegurando que o Sistema Operativo pode sempre interromper uma tarefa pesada para dar atenção a tarefas interativas (como o movimento do mouse ou o clique no teclado).

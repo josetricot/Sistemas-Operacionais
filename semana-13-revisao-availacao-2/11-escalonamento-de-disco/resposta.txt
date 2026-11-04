@@ -1,0 +1,41 @@
+FCFS (First-Come, First-Served). A agulha do disco atende as requisições exatamente na ordem em que chegaram, sem tentar otimizar o caminho.
+
+Sequência: 50 → 95 → 180 → 34 → 119 → 11 → 123 → 62 → 150
+
+Cálculo (soma das distâncias): |95-50| + |180-95| + |34-180| + |119-34| + |11-119| + |123-11| + |62-123| + |150-62|
+
+Deslocamento total: 45 + 85 + 146 + 85 + 108 + 112 + 61 + 88 = 730 cilindros.
+
+
+SSTF (Shortest Seek Time First). A partir da posição atual, ele sempre vai para o cilindro mais próximo (com a menor distância matemática), independentemente da ordem de chegada.
+
+50 → 62 → 34 → 11 → 95 → 119 → 123 → 150 → 180
+
+|62-50| + |34-62| + |11-34| + |95-11| + |119-95| + |123-119| + |150-123| + |180-150|
+
+12+28+23+84+24+4+27+30 = 232
+
+
+SCAN (também conhecido como algoritmo do elevador). A agulha varre o disco em uma direção, atendendo as requisições pelo caminho até chegar ao extremo do disco, e só então inverte a direção para atender o resto.
+
+Enunciado:
+
+Os cilindros vão de 0 a 199.
+
+A cabeça de leitura se desloca inicialmente em direção aos cilindros de maior número.
+
+50 → 62 → 95 → 119 → 123 → 150 → 180 → 199 → 34 → 11
+|62-50| + |95-62| + |119-95| + |123-119| + |150-123| + |180-150| + |199-180| + |34-199| + |11-34|
+12+33+24+4+27+30+19+165+23=337
+
+
+C-SCAN (Circular SCAN).Parecido com a do SCAN, mas com um comportamento circular: a cabeça de leitura varre o disco até o limite superior (199), mas na hora de voltar, ela não atende requisições. Ela dá um salto direto para o limite inferior absoluto do disco (cilindro 0) e recomeça a subir para atender os pedidos que ficaram para trás (o 11 e o 34).
+
+50 → 62 → 95 → 119 → 123 → 150 → 180 → 199 → 0 → 11 → 34
+|62-50| + |95-62| + |119-95| + |123-119| + |150-123| + |180-150| + |199-180| + |0-199| + |11-0| + |11-34| 
+12+33+24+4+27+30+19+199+11+23= 382
+
+Campeão: SSTF com 232 cilindros
+Como ele sempre escolhe o cilindro mais próximo da posição atual da cabeça de leitura, ele minimiza drasticamente os saltos e, consequentemente, o tempo mecânico de busca no disco.
+
+O único "ponto fraco" do SSTF na prática é que requisições para cilindros muito distantes podem ficar esperando indefinidamente se o sistema continuar recebendo novos pedidos próximos à agulha (um problema conhecido como starvation ou inanição). É por isso que algoritmos como o SCAN e o C-SCAN acabam sendo bastante utilizados em servidores reais, pois garantem que o disco inteiro será varrido de forma justa.

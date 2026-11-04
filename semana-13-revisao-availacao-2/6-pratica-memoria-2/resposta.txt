@@ -1,0 +1,33 @@
+a) Qual é a saída do programa? Explique a origem do valor mostrado. 
+
+Tamanho do tipo char : 1
+Tamanho do tipo int : 4
+Tamanho do tipo Pessoa: 28
+Posicao inicial de codigo: 0000000000407030
+Posicao inicial de Nome: 0000000000407034
+Posicao inicial de idade : 0000000000407048
+
+As posições de memória mostram saltos de codigo para Nome de 4 bytes
+e de Nome para idade 20 bytes (hexadecimal 0x14).
+Até aqui 24 múltiplo de 4, int idade pode ser alocado na posição 24
+Total: 28 bytes
+
+b) Após executar o programa acima, altere o programa (conforme mostrado abaixo) e explique o valor mostrado. (Justifique o novo valor)
+
+Tamanho do tipo char : 1
+Tamanho do tipo int : 4
+Tamanho do tipo Pessoa: 32
+Posicao inicial de codigo: 0000000000407040
+Posicao inicial de Nome : 0000000000407044
+Posicao inicial de idade : 000000000040705C
+
+Aqui mostra um pulo de Nome para idade de 24 bytes (hexadecimal 0x18) e não 21 bytes.
+Ao aumentar tamanho do vetor, o próximo item idade não começa no 25 e sim deve começar no múltiplo de 4, no caso 28.
+
+int codigo: ocupa os primeiros 4 bytes.
+char Nome[21]: ocupa os próximos 21 bytes.
+compilador insere 3 bytes de padding (espaço vazio)
+int idade: ocupa 4 bytes
+Total: 32 bytes
+
+

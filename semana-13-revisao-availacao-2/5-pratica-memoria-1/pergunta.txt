@@ -1,0 +1,41 @@
+
+#include <stdio.h>
+
+struct Aluno {
+	int matricula;
+	int CPF;
+	char turma;
+	char status;
+};
+
+int main() {
+
+	struct Aluno a;
+
+	printf("Tamanho da struct: %lu bytes\n", sizeof(a));
+
+	return 0;
+}
+
+a) Qual é a saída do programa? Explique a origem do valor mostrado.
+
+b) Após executar o programa acima, altere o programa (conforme mostrado abaixo) e explique o valor mostrado. (Justifique o novo valor)
+
+#include <stdio.h>
+
+struct Aluno {
+	int matricula;
+	char turma;
+	int CPF;
+	char status;
+};
+
+int main() {
+	
+	struct Aluno a;
+
+	printf("Tamanho da struct: %lu bytes\n", sizeof(a));
+
+	return 0;
+
+}

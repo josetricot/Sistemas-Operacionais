@@ -1,0 +1,7 @@
+1 V
+
+2 V
+
+3 F - É o contrário, lógico (virtual) para físico (real).
+
+4 F - É feita por hardware (físico), integrado diretamente no processador, para ser rápida.

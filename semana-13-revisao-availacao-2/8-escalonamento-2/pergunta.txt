@@ -1,0 +1,10 @@
+Fórum Público para Compartilhamento da Atividade da Semana 13 - Escalonamento II
+Explique a diferença entre escalonamento cooperativo e escalonamento preemptivo em Sistemas Operacionais.
+
+Em sua resposta, apresente:
+
+como ocorre o uso da CPU em cada modelo;
+quando um processo perde o processador;
+vantagens e desvantagens de cada abordagem;
+exemplos de algoritmos que utilizam escalonamento cooperativo e preemptivo.
+Qual dos dois modelos é mais adequado para sistemas multitarefa modernos?  Justifique sua resposta.

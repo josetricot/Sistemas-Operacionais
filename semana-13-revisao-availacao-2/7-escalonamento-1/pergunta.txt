@@ -1,0 +1,51 @@
+Fórum Público para Compartilhamento da Atividade da Semana 13 - Escalonamento
+Algoritmos de Escalonamento de Processos (FCFS e RR)
+Considere o conjunto de processos da tabela abaixo.
+
+Processo	Ingresso (s)	Duração CPU (s)
+P1	0	6
+P2	1	4
+P3	2	5
+P4	4	3
+Observação:
+
+Quantum = 2 segundos (para o RR);
+Todos os processos são independentes;
+O tempo de troca de contexto deve ser desconsiderado.
+01) Utilizando o algoritmo FCFS cooperativo:
+
+Monte o diagrama de execução dos processos;
+Determine:
+tempo de espera de cada processo;
+tempo de retorno (turnaround) de cada processo;
+Calcule:
+tempo médio de espera;
+tempo médio de retorno.
+02) Utilizando o algoritmo RR preemptivo com quantum de 2 segundos:
+
+Monte o diagrama de execução dos processos;
+Determine:
+tempo de espera de cada processo;
+tempo de retorno (turnaround) de cada processo;
+Calcule:
+tempo médio de espera;
+tempo médio de retorno.
+ 
+Como Calcular o Tempo de Espera?
+É o tempo total que o processo permanece aguardando na fila de prontos.
+
+Fórmula:
+Tempo de Espera=Tempo de Retorno−Tempo de CPU
+
+ou:
+
+instante em que terminou
+menos instante de chegada
+menos tempo total de CPU.
+O que deve ser entregue
+Você deverá entregar:
+
+Gráfico de execução dos processos ;
+Tabela contendo:
+tempo de espera de cada processo em cada Algortimo;
+Cálculo do tempo de Finalização, em cada algortimo;

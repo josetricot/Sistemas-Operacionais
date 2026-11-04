@@ -1,0 +1,28 @@
+a) Qual é a saída do programa? Explique a origem do valor mostrado.
+Tamanho da struct: 12 bytes
+
+int matricula = 4 bytes
+int CPF = 4 bytes
+char turma = 1 byte
+char status = 1 byte
+Soma = 10 bytes
+
+O processador lê as memomória em blocos padronizados, múltiplos de 4 ou 8 bytes) para ser mais rápido.
+Para ser eficiente o compilador exige que o tamanho total de uma struct seja múltiplo do dado maior.
+Por isso 12 bytes totais.
+
+b) Após executar o programa acima, altere o programa (conforme mostrado abaixo) e explique o valor mostrado. (Justifique o novo valor)
+
+Saída esperada: Tamanho da struct: 16 bytes.
+Apenas trocamos a ordem em que as variáveis foram escritas, mas o tamanho saltou para 16. Isso acontece porque o compilador precisou inserir padding no meio da estrutura.
+
+int matricula: Ocupa os primeiros 4 bytes.
+char turma: Ocupa 1 byte.
+(Padding interno): A próxima variável é o int CPF. O sistema exige que um int comece sempre em um endereço de memória que seja múltiplo de 4. Como o char anterior desalinhou a memória, o compilador é forçado a inserir 3 bytes vazios logo após a turma apenas para empurrar o CPF para a posição correta.
+int CPF: Ocupa 4 bytes.
+char status: Ocupa 1 byte.
+Neste ponto, temos: 4 + 1 + 3 (vazios) + 4 + 1 = 13 bytes.
+Pela mesma regra da letra A, o tamanho total da struct deve ser múltiplo de 4. Então, o compilador insere mais 3 bytes vazios no final.
+Soma final: 13 bytes + 3 bytes (vazios finais) = 16 bytes
+
+É por isso que, em linguagens como C e C++, uma boa prática de programação para economizar memória é sempre agrupar os tipos de dados maiores primeiro (ex: double, depois int, depois char).

@@ -1,0 +1,26 @@
+Fórum Público para Compartilhamento da Atividade da Semana 13 - Processos em Segundo Plano
+Atividade – Gerenciamento de Processos no Linux
+
+Acesse o servidor aula.inf.poa.ifrs.edu.br e realize as seguintes etapas:
+
+Desenvolva um Shell Script que gere um arquivo contendo todos os números pares de 1 até 1.000.
+
+O arquivo deve ser criado no diretório /tmp.
+
+O uso do comando sleep é permitido (o foco não é a velocidade).
+
+Execute o script em segundo plano.
+
+Encerre a sessão atual.
+
+Abra uma nova sessão e verifique se o script foi finalizado ou se está em execução.
+
+Caso o script ainda esteja em execução, identifique e finalize o processo.
+
+Submeta telas da execução da atividade. 
+Dicas:
+
+Para acompanhar o crescimento do arquivo, utilize:
+
+ 
+tail -f <nome_do_arquivo>
