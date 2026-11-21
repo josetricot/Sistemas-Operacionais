@@ -1,0 +1,96 @@
+Crie uma MV (Linux Debian12) utilizando o disco disponível no link abaixo.
+
+A MV deve usar exatamente 6GiB de Memória RAM e uma interface de Rede conectada em modo Bridge. 8 Núcleos de processadores. 
+
+https://drive.google.com/file/d/14gaCtWUvmFRSzwqany52oEy-Xe8ofJTn/view
+
+Obs.: Existe um usuário chamado “ifrs" e sua senha é “ifrs”.  A senha de root é “ifrs". 
+
+Resolução:
+
+
+Resolução:
+
+Requisitos da Máquina Virtual:
+Sistema: Linux Debian 12 (64-bit) usando o disco SistOper.vdi
+Hardware: 6 GiB de RAM (6144 MB) e 8 núcleos de processador
+Rede: Modo Bridge (Adaptador em Ponte)
+Credenciais: Usuário ifrs | Senha ifrs | Senha root ifrs
+
+
+Criação e Configuração da VM (VirtualBox):
+Clique em Novo, defina o nome da máquina, Tipo: Linux e Versão: Debian (64-bit).
+Acesse Configurações da VM e ajuste:
+Sistema > Placa-mãe: Memória Base em 6144 MB.
+Sistema > Processador: 8 CPUs.
+Rede: Conectado a Placa em modo Bridge.
+;Armazenamento: Na controladora SATA, clique no ícone + (Adicionar Disco Rígido), depois em Acrescentar, selecione o arquivo SistOper.vdi e clique em Escolher.
+
+
+Configuração do SSH (Na VM e no Windows)
+Inicie a VM, faça login com ifrs / ifrs e configure o acesso remoto no terminal do Debian:
+
+Bash
+sudo apt update
+sudo apt install openssh-server -y
+sudo systemctl start ssh
+ip a
+Anote o endereço IP exibido na interface de rede (ex: 192.168.x.x). No PowerShell do Windows, conecte-se à VM:
+
+PowerShell
+ssh ifrs@<IP_DA_MAQUINA>
+(A partir daqui, todos os comandos são executados pelo PowerShell).
+
+Download, Extração e Dependências
+Entre na pasta de downloads, baixe o código-fonte do Coreutils 9.0 e extraia os arquivos:
+
+Bash
+cd ~/Downloads
+wget http://ftp.gnu.org/gnu/coreutils/coreutils-9.0.tar.gz
+tar xvzf coreutils-9.0.tar.gz -C ./
+Instale o compilador e as bibliotecas necessárias para a compilação:
+
+Bash
+sudo apt install gcc build-essential -y
+sudo apt build-dep coreutils -y
+
+Compilação e Primeiro Teste
+Entre na pasta extraída, gere o Makefile (que verifica as dependências e cria a receita de compilação) e compile os binários:
+
+Bash
+cd coreutils-9.0
+./configure
+make
+Acesse a pasta src e compare o ls nativo do sistema com o ls que você acabou de compilar:
+
+Bash
+cd src
+ls --version      # Versão padrão do Debian (9.1)
+./ls --version    # Versão compilada (9.0)
+
+Alteração do Código-Fonte e Recompilação
+Localizar o arquivo e a linha do autor:
+
+Bash
+grep -rn "Richard" .
+(O código ativo fica em ls.c, na linha 132: proper_name ("Richard M. Stallman"), \)
+
+Editar o código:
+
+Bash
+nano ls.c
+Pressione Ctrl + W, digite proper_name e aperte Enter para ir direto à linha certa.
+
+Substitua o nome do autor pelo seu nome.
+Salve com Ctrl + O + Enter e saia com Ctrl + X.
+
+
+Recompilar e validar:
+Volte para a pasta raiz do projeto (coreutils-9.0), rode o make novamente e teste o binário atualizado:
+
+Bash
+cd ..
+make
+cd src
+./ls --version
+A saída deve exibir a versão 9.0 já com o novo nome configurado.
