@@ -1,0 +1,56 @@
+
+Atividade 03 - Compilação do coreutils
+Objetivo: Entender como compilar um pacote real do sistema e alterar seu comportamento.
+
+Tarefas:
+- Faça o download do código-fonte do GNU coreutils Versão 8.1.
+- Configure e compile o pacote:
+- Altere o comportamento de um comando, como whoami. Colocar uma mensagem superior Informando que é uma “Distro do IFRS Campus POA”. 
+- Substituir a versão atual do sistema pela compilada. 
+
+Responda:
+
+- O que é um pacote GNU CoreUtils? 
+É o pacote que reúne os utilitários básicos de manipulação de arquivos, texto e shell do sistema operacional (como ls, cp, rm, cat e whoami).
+
+- Como recompilar apenas um código fonte e não todo o pacote CoreUtils? 
+
+Comandos:
+Usando o comando make -C src <nome_do_programa> (exemplo: make -C src whoami). A opção -C src entra na pasta de código-fonte e compila somente o alvo especificado.
+
+Preparação, Download e Extração
+apt update                                                  # Atualiza a lista de pacotes do Debian
+apt install build-essential                                 # Instala o compilador C (GCC) e o Make
+cd /home/ifrs                                               # Vai para o diretório do usuário
+mkdir atividade03                                           # Cria a pasta da atividade
+cd atividade03                                              # Entra na pasta criada
+wget https://ftp.gnu.org/gnu/coreutils/coreutils-8.1.tar.gz # Baixa o código-fonte do CoreUtils 8.1
+tar -xzvf coreutils-8.1.tar.gz                              # Descompacta o arquivo .tar.gz
+cd coreutils-8.1                                            # Entra na pasta do código-fonte
+
+Configuração e Ajuste de Compatibilidade
+FORCE_UNSAFE_CONFIGURE=1 ./configure                        # Configura o pacote (libera rodar como root)
+sed -i 's/IO_ftrylockfile/IO_EOF_SEEN/' lib/*.c             # Ajusta constante antiga da glibc no Debian atual
+echo "#define _IO_IN_BACKUP 0x100" >> lib/stdio-impl.h      # Adiciona definição necessária no cabeçalho C
+make                                                        # Compila a biblioteca base (lib/) e os utilitários
+
+(Se o make geral parar em outro comando antigo como o sort.c, a biblioteca base já estará pronta e você pode seguir direto para compilar apenas o whoami).
+
+Edição do whoami e Recompilação Individual
+nano src/whoami.c                                           # Abre o código-fonte em C do comando whoami
+
+Dentro da função main (no final do arquivo), adicione a linha do puts logo acima do puts (pw->pw_name);:
+
+puts ("Distro do IFRS Campus POA");
+  puts (pw->pw_name);
+
+(Salve com Ctrl + O + Enter e saia com Ctrl + X).
+
+make -C src whoami                                          # Compila apenas o binário whoami dentro da pasta src
+./src/whoami                                                # Executa o binário local recém-compilado para testar
+
+Substituição no Sistema
+which whoami                                                # Descobre o caminho oficial do comando (/usr/bin/whoami)
+cp /usr/bin/whoami /usr/bin/whoami.bkp                      # Faz um backup de segurança do binário original
+cp src/whoami /usr/bin/whoami                               # Substitui o comando do sistema pelo compilado
+whoami                                                      # Testa o comando global (deve exibir a mensagem do IFRS)

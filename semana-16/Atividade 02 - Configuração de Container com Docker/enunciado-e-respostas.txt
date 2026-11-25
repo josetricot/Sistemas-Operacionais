@@ -1,0 +1,95 @@
+Atividade 02 - Configuração de Container com Docker
+Objetivo: Trabalhar com ambientes isolados e compreender o papel dos containers em sistemas modernos, usando um Docker para servir uma página HTML estática (sem backend) através do Apache2 dentro de um container. 
+
+Tarefas:
+1.    Instale o Docker.
+2.    Crie um container com imagem Linux, com apache2.
+3.    Faça a publicação de uma página simples no container.
+4.    Mapear porta do host para o container.
+
+Responda:
+
+-Qual é o diretório dentro do container onde o Apache publica as páginas?
+Diretório de publicação no contêiner (httpd): /usr/local/apache2/htdocs/ (diferente do Apache nativo no Debian, que é /var/www/html).
+
+-O que acontece se você alterar o index.html no host enquanto o container está rodando?
+Nada muda no site no ar, pois o COPY grava uma cópia isolada dentro da imagem. É preciso remover o contêiner antigo, refazer o build e dar run novamente.
+
+-Qual comando lista os containers em execução?
+docker ps
+
+-Como parar e remover o container?
+docker rm -f <ID> #força a parada e a remoção de contêiner específico
+todos de uma vez
+docker rm -f $(docker ps -aq)
+
+ou
+
+docker stop <ID_DO_CONTEINER>   # Para o contêiner
+docker rm <ID_DO_CONTEINER>     # Remove o contêiner parado
+
+-Como e remover a imagem criada?
+docker rmi <nome_ou_ID>
+
+
+Comando execução do exercício:
+
+supondo que o Docker já está instado os exercícios anteriores...
+material dos slides ou
+apt update
+apt install docker.io
+
+obs:
+apt install docker.io
+Repositório padrão do próprio Debian.
+Costuma ser uma versão um pouco mais antiga, focada na estabilidade do Debian.
+Instalação rápida, em apenas 2 comandos.
+
+Método oficial dos slides (docker-ce)
+Repositório oficial da empresa Docker (exige adicionar chave de segurança e endereço externo antes de instalar).
+Sempre a versão mais recente, com recursos extras (como plugins mais novos).
+Mais trabalhosa, exige vários comandos de configuração prévia.
+
+Preparação da Pasta e dos Arquivos
+
+cd /home/ifrs
+mkdir atividade02
+cd atividade02
+nano index.html             # Cria a página HTML estática
+
+Conteúdo mínimo do index.html:
+<h1>Página Estática no Docker!</h1>
+
+nano Dockerfile             # Cria a receita da imagem
+
+Conteúdo do Dockerfile:
+FROM httpd
+COPY index.html /usr/local/apache2/htdocs/
+(No nano: Ctrl + O + Enter para salvar, Ctrl + X para sair).
+
+Construção (Build) e Execução Inicial
+
+
+docker build -t meu-apache .          # Cria a imagem (atenção ao ponto no final)
+docker run -d -p 803:80 meu-apache    # Sobe em segundo plano (-d) na porta 803
+docker ps                             # Lista os contêineres ativos
+
+Teste no navegador: http://<IP_DA_VM>:803
+
+Como Editar o index.html e Rodar de Novo
+Se precisar alterar a página depois que o contêiner já está rodando, siga esta ordem exata (dentro da pasta atividade02):
+
+nano index.html                       # 1. Altera o arquivo (Ctrl+O, Enter, Ctrl+X)
+docker ps                             # 2. Pega o ID do contêiner que está na porta 803
+docker rm -f <ID_DO_CONTEINER>        # 3. Para e exclui o contêiner antigo (libera a porta 803)
+docker build -t meu-apache .          # 4. Reconstrói a imagem com o HTML novo
+docker run -d -p 803:80 meu-apache    # 5. Sobe o contêiner atualizado na porta 803
+(Depois, basta apertar F5 no navegador para ver a alteração).
+
+Limpeza Geral (Contêineres e Imagem)
+
+docker ps -a                    # Lista todos os contêineres (ativos e parados)
+docker stop <ID_DO_CONTEINER>   # Apenas para o contêiner (libera a porta)
+docker rm <ID_DO_CONTEINER>     # Remove o contêiner parado
+docker rmi meu-apache           # Remove a imagem (só funciona sem contêiner vinculado)
+

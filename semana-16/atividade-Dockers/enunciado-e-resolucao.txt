@@ -1,0 +1,98 @@
+Implementar DOIS Dockers rodando Lada a Lado, com páginas PHP distintas. 
+
+RESOLUCAO
+Acesso e Preparação das Pastas
+
+ip a                       # Na VM: descobre o IP da máquina
+ssh ifrs@<IP_DA_VM>        # No PowerShell: conecta na VM
+su -                        # Vira usuário root (senha: ifrs)
+mkdir site1 site2          # Cria as duas pastas separadas
+
+Arquivos do Site 1
+cd site1
+nano index.php
+
+PHP
+<?php
+  echo "Olá!! Eu sou o DOCKER PHP 1.<br><br>";
+  $date = date('Y-m-d H:i:s:u');
+  echo "Agora é : " . $date;
+?>
+
+nano Dockerfile            # Cria a receita da imagem
+Conteúdo do Dockerfile:   
+FROM php:7.0-apache
+COPY . /var/www/html
+
+Arquivos do Site 2
+cd ..
+cp site1/index.php site2/
+cp site1/Dockerfile site2/
+nano site2/index.php       # Edite o texto para diferenciar do Site 1
+
+Construção das Imagens (Build)
+cd site1
+docker build -t php-one .  # Cria a imagem php-one (atenção ao espaço antes do ponto)
+cd ../site2
+docker build -t php-two .  # Cria a imagem php-two
+docker images              # Confere se as duas imagens foram criadas
+
+Execução Lado a Lado e Teste
+docker run -d -p 801:80 php-one   # Sobe o Site 1 em segundo plano (-d) na porta 801
+docker run -d -p 802:80 php-two   # Sobe o Site 2 em segundo plano (-d) na porta 802
+docker ps                         # Confere se os dois contêineres estão ativos (Up)
+
+No navegador do Windows, cada site em uma aba:
+http://<IP_DA_VM>:801http://<IP_DA_VM>:802
+
+OBSERVACOES
+Significado das Flags
+-t	Tag		Dá um nome para a imagem no docker build (ex: php-one)
+.	Pasta atual	No final do docker build, avisa que o Dockerfile está na pasta onde você está.
+-d	Detached	Roda o contêiner em segundo plano, deixando o terminal livre.
+-p	Port		Liga uma porta da VM à porta do contêiner (porta_VM:porta_container, ex: 801:80).
+-f	Force		Força a exclusão de um contêiner que ainda está rodando (sem precisar parar antes).
+
+Comandos de Limpeza (Se errar o nome ou travar a porta)
+Ver contêineres ativos (e pegar o ID):
+docker ps
+
+Excluir UM contêiner específico:
+docker rm -f <ID_DO_CONTEINER>
+
+Excluir TODOS os contêineres de uma vez (ativos e parados):
+docker rm -f $(docker ps -aq)
+
+Excluir uma imagem (pelo nome ou ID do docker images):
+docker rmi <NOME_OU_ID>
+Nota: o Docker só deixa apagar a imagem se não houver nenhum contêiner usando ela
+
+
+Editei o index.php depois que o site já estava no ar. Como atualizar?
+Como o COPY grava o arquivo dentro da imagem na hora do build, siga esta ordem:
+
+Remova o contêiner antigo (para liberar a porta): docker rm -f <ID>
+Refaça a imagem (dentro da pasta do site): docker build -t php-one .
+Suba novamente: docker run -d -p 801:80 php-one
+
+
+Se tentar apagar uma imagem com docker rmi php-one e o terminal devolver um erro de conflito (conflict), qual é o passo que precisa ser feito antes?
+
+Quando o docker rmi devolve um erro de conflito (conflict), significa que ainda existe algum contêiner (rodando ou parado) usando aquela imagem.
+
+O passo obrigatório antes de apagar a imagem é remover o(s) contêiner(es) vinculados a ela.
+
+Erro conflict ao apagar imagem (docker rmi)
+Remova o contêiner que está usando a imagem:
+
+Apenas o contêiner indicado na mensagem de erro:
+
+docker rm -f <ID_DO_CONTEINER>
+Ou todos os contêineres de uma vez (útil se houver vários parados de testes anteriores):
+
+docker rm -f $(docker ps -aq)
+Verificação: O terminal retorna o(s) ID(s) removido(s), sem mensagens de erro.
+
+Tente apagar a imagem novamente:
+docker rmi php-one
+Verificação: O terminal exibe as linhas Untagged e Deleted, e a imagem deixa de aparecer ao rodar docker images.

@@ -1,0 +1,36 @@
+Atividade 04 - Mensagem de Boas-Vindas para Todos os Usuários
+Objetivo: Criar uma mensagem personalizada de boas-vindas que será exibida automaticamente sempre que qualquer usuário abrir um terminal Bash no sistema.
+
+ Tarefas: quando um usuário acessar o sistema, deverá mostrar a mensagem: 
+
+===============================
+ Bem-vindo ao sistema Linux!
+ Usuário atual: $USER
+ Data e hora: $(date)
+==============================="
+
+Responda:
+
+- Qual é o arquivo executado automaticamente ao fazer login no sistema, válido para qualquer usuário?
+/etc/profile
+
+- Qual é o arquivo executado automaticamente ao fazer login, mas específico para um único usuário?
+~/.profile
+(fica oculto na pasta pessoal do usuário; em algumas configurações do Bash, também pode ser o ~/.bash_profile).
+
+Comandos:
+
+nano /etc/profile	# Abre o arquivo executado no login de todos os usuários
+No final do arquivo (após o último fi), adicione o bloco abaixo:
+
+echo "==============================="
+echo " Bem-vindo ao sistema Linux!"
+echo " Usuário atual: $USER"
+echo " Data e hora: $(date)"
+echo "==============================="
+
+(Salve com Ctrl + O + Enter e saia com Ctrl + X).
+
+Teste da Mensagem
+su - root	# Simula um novo login para testar a mensagem na hora
+(Também funciona abrindo uma nova conexão SSH na VM).

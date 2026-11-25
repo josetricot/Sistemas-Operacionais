@@ -1,0 +1,57 @@
+Atividade 05 -Criação e Gerenciamento de Usuários no Linux
+Objetivo: Entender o processo de gerenciamento de usuários.
+
+Tarefas:
+  - Crie um novo usuário no sistema: nome “alunoifrs” e senha “campuspoa”. 
+  - Verifique se o usuário foi criado corretamente, no arquivo de usuário. 
+  - Verifique se o diretório home foi criado
+  - Troque para o novo usuário
+  - Altere a senha do usuário
+  - Adicione o usuário ao grupo sudo
+
+Responda: 
+
+-  Qual comando foi usado para criar o usuário?
+adduser alunoifrs
+
+-  Onde ficam armazenadas as informações dos usuários no Linux?
+No arquivo /etc/passwd (e as senhas criptografadas ficam em /etc/shadow)
+
+-  Qual é a diferença entre useradd e adduser?
+O useradd é de baixo nível (cria só o registro, sem pedir senha e sem criar /home por padrão). O adduser é interativo e automatiza tudo (cria /home, pede senha e dados)
+
+-  O que acontece se você tentar criar um usuário que já existe?
+O sistema bloqueia e retorna um erro avisando que o usuário já existe
+
+-  Como permitir que o novo usuário execute comandos com sudo?
+Adicionando-o ao grupo sudo (usermod -aG sudo <usuario>) ou dando privilégio individual no /etc/sudoers via visudo
+
+Comandos:
+
+Criação e Verificação do Usuário
+adduser alunoifrs                 # Cria o usuário, a pasta /home e pede a senha (campuspoa)
+ls /home                          # Verifica se o diretório /home/alunoifrs foi criado
+grep alunoifrs /etc/passwd        # Verifica se o usuário consta no arquivo de usuários
+
+Trocar de Usuário e Alterar a Senha
+su - alunoifrs                    # Troca para o novo usuário (carregando o ambiente dele)
+passwd                            # Altera a senha do usuário atual
+exit                              # Sai do alunoifrs e volta para o usuário root
+
+Dar Permissão de sudo (Duas Formas)
+orma A — Adicionando ao grupo sudo (o que o exercício pede):
+usermod -aG sudo alunoifrs        # Coloca o usuário no grupo sudo (-aG mantém os outros grupos)
+groups alunoifrs                  # Confirma que o grupo sudo aparece listado
+
+Por que funciona: O /etc/sudoers já tem a linha %sudo ALL=(ALL:ALL) ALL (o % indica grupo). Ao entrar no grupo, o usuário herda o privilégio automaticamente.
+
+Forma B — Dando privilégio individual no /etc/sudoers:
+visudo                            # Abre o /etc/sudoers com verificação de erros
+Abaixo de root ALL=(ALL:ALL) ALL, adicione:
+alunoifrs    ALL=(ALL:ALL) ALL
+(Salve com Ctrl + O + Enter e saia com Ctrl + X)
+
+Diferença importante: Essa forma dá o privilégio direto ao usuário, mas não o coloca no grupo sudo. Por isso, groups alunoifrs não vai exibir a palavra sudo.
+
+Observação Importante
+Quando usamos o comando usermod -aG sudo alunoifrs, colocamos o usuário dentro do grupo sudo e ele automaticamente passa a ter todos os privilégios de administrador — na prática, o efeito de permissão é o mesmo que colocar o nome dele diretamente no arquivo /etc/sudoers, com a vantagem de ele ficar organizado dentro do grupo sudo (aparecendo no comando groups).

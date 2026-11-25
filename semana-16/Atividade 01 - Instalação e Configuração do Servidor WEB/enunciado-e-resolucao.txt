@@ -1,0 +1,50 @@
+Atividade 01 - Instalação e Configuração do Servidor WEB
+Objetivo: Entender como funciona a instalação de serviços no Linux, o funcionamento de um servidor HTTP e o diretório de publicação.
+
+Tarefas:
+
+Instale o Apache (apache2).
+Crie uma página HTML simples (ex: index.html) com uma imagem. (baixe a imagem com wget)
+Configure o Apache para servir essa página.
+Acesse a pagina via Browser w monitore o acesso através dos logs.
+Responda:
+
+- Qual é o diretório padrão de armazenamento das páginas HTML do serviço Apache?
+reposta: /var/www/html
+
+- Qual é o arquivo de log responsável por registrar os acessos às páginas servidas pelo Apache?
+reposta: /var/log/apache2/access.log
+
+Instalação e Verificação do Serviço
+
+apt update                    # Atualiza a lista de pacotes disponíveis
+apt install apache2           # Instala o servidor web Apache
+systemctl status apache2      # Confere se o serviço está active (running) (aperte 'q' para sair)
+
+Publicação da Página HTML e Imagem
+cd /var/www/html              # Entra na pasta padrão do Apache
+wget -O logo.png <URL>        # Baixa a imagem e salva com o nome 'logo.png' (-O)
+rm index.html                 # Remove a página padrão de boas-vindas do Apache
+nano index.html               # Cria a sua nova página HTML
+(No nano: Ctrl + O + Enter para salvar, Ctrl + X para sair).
+
+Estrutura mínima do index.html:
+
+HTML
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Servidor Apache no Debian!</h1>
+    <img src="logo.png" alt="Logo">
+</body>
+</html>
+
+Teste no Navegador e Monitoramento de Logs
+
+tail -f /var/log/apache2/access.log   # Acompanha os acessos em tempo real (-f = follow)
+(Use Ctrl + C para encerrar o monitoramento).
+
+No navegador, acessar: http://<IP_DA_VM> (ou http://<IP_DA_VM>/?teste=123 para identificar facilmente o seu GET no log).
+
+Observações:
+Leitura vs. Tempo real: cat mostra o arquivo inteiro e fecha; tail -f fica aberto mostrando as novas linhas ao vivo.

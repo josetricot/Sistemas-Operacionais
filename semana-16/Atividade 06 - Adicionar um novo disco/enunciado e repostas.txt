@@ -1,0 +1,59 @@
+Atividade 06 - Adicionar um novo disco
+Objetivo:
+Entender o processo de criação, particionamento, formatação e montagem de um novo disco no Linux.
+ 
+Tarefas:
+Crie um novo disco virtual de 200 MB e adicione-o à máquina virtual (VM).
+Identifique o nome do novo dispositivo no sistema.
+Crie uma nova partição ocupando todo o disco.
+Formate a partição criada no formato ext4.
+Crie um ponto de montagem, por exemplo:
+ 
+Monte a partição no ponto criado.
+Verifique se o disco está montado corretamente usando:
+
+Responda:
+Qual comando foi usado para listar os discos disponíveis no sistema?
+lsblk
+
+Qual ferramenta utilizou para criar a partição?
+fdisk
+
+Qual foi o comando completo usado para formatar a nova partição?
+mkfs.ext4 /dev/sdb1
+
+Onde foi criado o ponto de montagem?
+/mnt/disco novo
+
+Como você verificou que a partição estava realmente montada?
+sando lsblk (conferindo a coluna MOUNTPOINTS) ou df -h
+
+Comandos:
+
+Preparação e Identificação do Disco
+poweroff                          # Desliga a VM para adicionar o novo disco virtual de 200 MB
+(No VirtualBox: Configurações → Armazenamento → Adicionar Disco Rígido → Criar (VDI, 200 MB) e ligue a VM novamente).
+***TEM QUE COLOCAR ESCOLHER!
+
+liga a máquina vê ip com ip a e loga de novo via ssh e root su -
+
+lsblk                             # Lista os discos e partições (identifica o novo disco como /dev/sdb)
+
+Particionamento do Disco
+fdisk /dev/sdb                    # Abre a ferramenta de particionamento no disco novo
+
+Dentro do menu do fdisk, digite na ordem (pressionando Enter após cada um):
+n — cria uma nova partição (new).
+Enter (4 vezes) — aceita os padrões: primária (p), número 1, primeiro e último setor (ocupa os 200 MB).
+w — salva a tabela de partições (write) e sai.
+
+lsblk                             # Confirma que a partição /dev/sdb1 foi criada
+
+Formatação e Montagem
+mkfs.ext4 /dev/sdb1               # Formata a nova partição com o sistema de arquivos ext4
+mkdir /mnt/disco_novo             # Cria a pasta vazia que servirá de ponto de montagem
+mount /dev/sdb1 /mnt/disco_novo   # Monta a partição na pasta criada
+
+Verificação da Montagem
+lsblk                             # Verifica se /mnt/disco_novo aparece na coluna MOUNTPOINTS de sdb1
+df -h                             # Alternativa: mostra a partição montada e o espaço livre/ocupado
