@@ -1,0 +1,46 @@
+Fórum Público para Compartilhamento da Atividade da Semana 17 - MV
+Crie uma máquina virtual utilizando o disco virtual disponibilizado abaixo (Debian 12), com as seguintes configurações:
+
+Memória RAM: 8 GB;
+
+Processadores: 8 (configuração possível no laboratório 803);
+
+Placa de rede: modo Bridge.
+
+Após a criação e inicialização da máquina virtual, você deverá postar uma captura de tela (print) do terminal local, apresentando as seguintes informações:
+
+Nome da máquina (hostname);
+
+Quantidade de memória RAM disponível.
+
+Obs.: Existe um usuário chamado “buzz" e sua senha é “prova”.  A senha de root é “zeus". 
+
+https://drive.google.com/file/d/1EEPP11q_IvvTBbEF102irKfoxtyh497H/view?usp=drive_link
+
+
+RESPOSTA:
+Configuração da VM (VirtualBox)
+Hardware: 8 GB de RAM (8192 MB) e 8 processadores.
+
+Disco: Usar arquivo de disco rígido virtual existente (.vdi do Debian 12).
+
+Rede: Alterar de NAT para Placa em modo Bridge.
+
+Credenciais da VM: usuário buzz (senha prova) e root (senha zeus).
+
+Instalação do SSH e Descoberta do IP (como root)
+
+apt update                      # Atualiza a lista de pacotes do Debian
+apt install openssh-server      # Instala e inicia o servidor SSH na VM
+ip a                            # Mostra todas as interfaces de rede, status (UP/DOWN) e IP
+hostname -I                     # Atalho que exibe apenas o IP da máquina (sem detalhes)
+
+Acesso Remoto e Comandos do Print
+No PowerShell do Windows:
+
+ssh buzz@<IP_DA_VM>             # Conecta na VM via SSH (senha: prova)
+
+Já conectado na VM:
+
+hostname                        # Exibe o nome da máquina (avaliacao)
+free -h                         # Exibe a memória RAM total, usada e disponível em formato legível

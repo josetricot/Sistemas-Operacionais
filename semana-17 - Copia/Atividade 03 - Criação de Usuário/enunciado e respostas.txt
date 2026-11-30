@@ -1,0 +1,61 @@
+Fórum Público para Compartilhamento da Atividade da Semana 17 - Criação de Usuário
+No servidor virtual, crie um novo usuário com o nome operador, definindo uma senha de sua escolha.
+
+Em seguida, conceda ao usuário operador privilégios administrativos, adicionando-o ao grupo sudo.
+
+Após a criação do usuário, configure o sistema para que, sempre que um usuário abrir um novo terminal ou iniciar uma nova sessão de shell interativa, seja exibida automaticamente a seguinte mensagem:
+
+==============================================================
+
+Bem-vindo ao sistema Linux Debian IFRS da Revisão de Sistemas Operacionais!
+
+Usuário atual: $USER
+
+Data e hora: $(date)
+
+==============================================================
+O nome do usuário, a data e a hora deverão ser obtidos dinamicamente pelo sistema.
+
+Comprovação da atividade
+
+Ao final, poste capturas de tela (prints) do terminal que comprovem:
+
+A criação do usuário operador e a inclusão do usuário no grupo sudo;
+A  exibição automática da mensagem ao iniciar uma nova sessão.
+
+RESPOSTA:
+
+Criar o Usuário operador e Dar sudo (como root)
+
+su -                              # Troca para root (senha: zeus)
+adduser operador                  # Cria o usuário, a pasta /home e pede a senha
+usermod -aG sudo operador         # Adiciona o usuário ao grupo sudo
+groups operador                   # Comprova que sudo aparece na lista de grupos (Print 1)
+
+Configurar a Mensagem Automática Global
+
+nano /etc/profile                 # Abre o arquivo global executado em todo novo login
+No final do arquivo, adicione:
+
+echo "=============================================================="
+echo ""
+echo "Bem-vindo ao sistema Linux Debian IFRS da Revisão de Sistemas Operacionais!"
+echo ""
+echo "Usuário atual: $USER"
+echo ""
+echo "Data e hora: $(date)"
+echo ""
+echo "=============================================================="
+(Salve com Ctrl + O + Enter e saia com Ctrl + X).
+
+Testar a Nova Sessão (Print 2)
+
+su - operador                     # Inicia uma nova sessão com o usuário criado
+(Ou abra um novo PowerShell e conecte via ssh operador@<IP_DA_VM>).
+
+Observação para a Prova
+Aspas duplas ("..."): Permitem que o Bash substitua dinamicamente variáveis ($USER) e comandos ($(date)).
+
+Aspas simples ('...'): Imprimem o texto de forma literal, sem substituir nada.
+
+OBS: Quando se abre uma nova sessão de shell sem login, o sistema lê os arquivos ~/.bashrc e /etc/bashrc

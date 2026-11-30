@@ -1,0 +1,28 @@
+Fórum Público para Compartilhamento da Atividade da Semana 17 - Disco Virtual
+Acesse o Moodle, na Semana 17, e faça o download do arquivo disponibilizado (Lin-deb-disco). Em seguida, descompacte o arquivo e adicione o disco à sua máquina virtual.
+
+Após adicionar o disco à máquina virtual, monte-o utilizando o sistema de arquivos NTFS (Microsoft). Não particione nem formate o disco, pois ele já está preparado. Sua tarefa consiste apenas em realizar a montagem do sistema de arquivos existente.
+
+Depois de montar o disco, acesse o seu conteúdo, localize o arquivo armazenado nele e abra-o. Por fim, apresente uma evidência de que o arquivo foi acessado com sucesso (por exemplo, uma captura de tela ou o resultado do comando utilizado para visualizar seu conteúdo). 
+
+RESPOSTA:
+
+Adicionar o Disco Pronto na VM
+
+poweroff                                      # Desliga a VM antes de anexar o disco
+(Descompacte o .zip no Windows → VirtualBox: Configurações → Armazenamento → Adicionar Disco Rígido → Acrescentar o arquivo .vdi → ligue a VM e acesse via SSH).
+
+Identificar a Partição e Instalar Suporte NTFS (como root)
+
+su -                                          # Troca para root (senha: zeus)
+lsblk                                         # Identifica o disco novo (/dev/sdb) e a partição (/dev/sdb1)
+apt install ntfs-3g                           # Instala/atualiza o suporte ao sistema de arquivos NTFS
+
+Montar o Disco e Ler o Arquivo
+(Não usar fdisk nem mkfs, pois o disco já vem particionado e formatado).
+
+mkdir /mnt/disco_ntfs                         # Cria o ponto de montagem
+mount -t ntfs-3g /dev/sdb1 /mnt/disco_ntfs    # Monta a partição especificando o tipo NTFS (-t ntfs-3g)
+cd /mnt/disco_ntfs                            # Entra na pasta montada
+ls                                            # Lista os arquivos do disco (atividade04.txt)
+cat atividade04.txt                           # Exibe o conteúdo do arquivo no terminal (ou: nano atividade04.txt)

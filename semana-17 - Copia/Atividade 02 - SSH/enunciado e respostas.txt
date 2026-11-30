@@ -1,0 +1,34 @@
+Fórum Público para Compartilhamento da Atividade da Semana 17 - SSH
+Habilite o serviço SSH na máquina virtual (MV) criada anteriormente.
+
+Após a configuração, realize o acesso remoto ao seu servidor virtual, utilizando o protocolo SSH a partir da máquina hospedeira.
+
+Para comprovar a realização da atividade, poste uma captura de tela (print) do terminal, demonstrando:
+
+A conexão SSH estabelecida com sucesso;
+
+O nome do usuário conectado;
+
+O nome do servidor virtual (hostname);
+
+O endereço IP do servidor virtual.
+
+RESPOSTA:
+
+Habilitar o Serviço SSH na VM (como root)
+(Necessário apenas se ainda não tiver sido instalado)
+
+apt update                      # Atualiza a lista de pacotes
+apt install openssh-server      # Instala e inicia o serviço SSH
+
+Conectar via SSH (no PowerShell do Windows)
+
+ssh buzz@<IP_DA_VM>             # Inicia a conexão remota com a VM (senha: prova)
+(O comando ssh visível no topo do terminal comprova que o acesso remoto foi estabelecido a partir da máquina hospedeira).
+
+Comandos de Comprovação (dentro da VM)
+
+whoami                          # Exibe o nome do usuário conectado (buzz)
+hostname                        # Exibe o nome do servidor virtual (avaliacao)
+hostname -I                     # Exibe apenas o endereço IP do servidor virtual
+ip a                            # Alternativa: mostra o IP e detalhes completos das placas de rede

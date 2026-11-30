@@ -1,0 +1,77 @@
+Fórum Público para Compartilhamento da Atividade da Semana 17 - Docker Parte I
+No seu servidor virtual, instale o Docker no sistema operacional.
+
+Crie três containers Linux, cada um contendo o servidor Web Apache2, e publique uma página HTML simples em cada container.
+
+Cada página HTML deverá conter uma imagem de sua escolha, o nome completo do estudante, a data de realização da atividade(fixa) e, respectivamente, os seguintes textos:
+
+Container A: Bem-vindo ao Servidor Web 01 – Prova de Sistemas Operacionais.
+
+Container B: Bem-vindo ao Servidor Web 02 – Virtualização com Docker.
+
+Container C: Bem-vindo ao Servidor Web 03 – Aplicação em Containers.
+
+Configure o mapeamento das portas do host para cada container, utilizando portas distintas, de modo a permitir o acesso simultâneo às três aplicações por meio do navegador.
+
+Comprovação da atividade
+
+Ao final da atividade, poste capturas de tela (prints) que comprovem os três containers em execução;
+
+As três páginas HTML sendo acessadas simultaneamente, lado a lado, no navegador da máquina hospedeira, com os respectivos endereços IP e portas visíveis.
+
+Atenção: os três containers deverão permanecer em execução simultaneamente. O nome do estudante e a data deverão estar inseridos diretamente no código HTML de cada página, de forma estática.
+
+RESPOSTAS:
+
+Instalar o Docker (como root)
+
+su -                                  # Troca para root (senha: zeus)
+apt update                            # Atualiza a lista de pacotes
+apt install -y docker.io              # Instala o Docker
+systemctl enable --now docker         # Inicia e habilita o serviço no boot
+docker --version                      # Confirma a instalação
+
+(Se der erro 404 Not Found no apt install, rode antes: rm -rf /var/lib/apt/lists/* && apt clean && apt update).
+
+Criar a Pasta, a Página HTML e o Dockerfile (Container A)
+
+Trabalhando dentro da pasta do usuário (mantendo permissão de root):
+
+cd /home/buzz                         # Vai para a home do usuário
+mkdir siteA && cd siteA               # Cria e entra na pasta do Container A
+nano index.html                       # Cria a página HTML estática
+Conteúdo do index.html:
+HTML<h1>Bem-vindo ao Servidor Web 01 – Prova de Sistemas Operacionais.</h1>
+<p>Estudante: SEU NOME COMPLETO</p>
+<p>Data: 29/11/2026</p>
+<img src="https://www.debian.org/logos/openlogo-nd-100.png">
+
+Ainda dentro da pasta siteA, crie o Dockerfile (com D maiúsculo):
+
+nano Dockerfile
+Conteúdo do Dockerfile:
+DockerfileFROM php:apache
+COPY . /var/www/html
+(Salve com Ctrl + O + Enter e saia com Ctrl + X).
+
+Construir a Imagem e Subir o Container
+
+docker build -t site-a .              # Constrói a imagem a partir do Dockerfile da pasta atual (.)
+docker run -d -p 8081:80 site-a       # Sobe o container em segundo plano mapeando a porta
+
+(Repita os passos 2 e 3 para siteB e siteC, mudando apenas o texto do index.html, o nome da imagem para site-b/site-c e a porta da esquerda para 8082:80 e 8083:80).
+
+Comprovação (Prints) e Comandos Úteis
+docker ps                             # Lista os 3 containers em execução (status Up) — Print 1
+docker rm -f $(docker ps -aq)         # Para e apaga todos os containers (se precisar refazer)
+
+No navegador do Windows
+http://<IP_DA_VM>:8081
+http://<IP_DA_VM>:8082
+http://<IP_DA_VM>:8083
+
+Observações para a Prova
+-p HOST:CONTAINER (8081:80): O primeiro número é a porta da VM (precisa ser diferente para cada container); o segundo é a porta interna do Apache (sempre 80).
+
+-d (detached): Roda o container em segundo plano para deixar o terminal livre.
+Ponto final (.) no docker build: Indica ao Docker que o Dockerfile e o index.html estão na pasta atual.   

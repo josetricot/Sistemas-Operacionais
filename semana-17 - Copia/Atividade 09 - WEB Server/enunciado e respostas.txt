@@ -1,0 +1,64 @@
+Fórum Público para Compartilhamento da Atividade da Semana 17 - WEB Server
+Instale e configure o servidor Web Apache2 diretamente no sistema operacional do seu servidor virtual.
+
+Crie uma página HTML (index.html) no diretório de publicação do Apache, contendo o seguinte título:
+
+Lista de Usuários Logados
+
+Configure o sistema operacional para que, a cada nova abertura de sessão (bash), seja adicionada automaticamente uma nova entrada no arquivo index.html, contendo as seguintes informações:
+
+Nome do usuário;
+
+Data e horário do login;
+
+Os registros anteriores deverão ser preservados, mantendo um histórico de logins realizados no servidor.
+
+Dessa forma, sempre que um usuário efetuar um novo login, a página HTML deverá ser atualizada automaticamente, permitindo consultar, por meio do navegador, o último usuário que iniciou uma sessão no servidor.
+
+Comprovação da atividade
+
+Ao final, poste capturas de tela (prints) que demonstrem, O script responsável pela atualização do arquivo HTML; O servidor Apache2 em execução e a a página Web apresentando o histórico de logins.
+
+Atenção: a atualização deverá ocorrer automaticamente, sem intervenção manual.
+
+RESPOSTA:
+
+Instalar e Verificar o Apache2 (como root)
+
+apt update
+apt install -y apache2                    # Instala o servidor web Apache2
+systemctl enable --now apache2            # Inicia o serviço e habilita no boot
+systemctl status apache2                  # Confirma status active (running) — Print 1 (aperte q para sair)
+
+Criar a Página Inicial e Liberar Permissão
+
+rm /var/www/html/index.html               # Remove a página padrão do Debian
+nano /var/www/html/index.html             # Cria a nova página
+
+Conteúdo inicial do index.html:
+
+<h1>Lista de Usuários Logados</h1>
+(Salve com Ctrl + O + Enter e saia com Ctrl + X).
+
+chmod 666 /var/www/html/index.html        # Libera leitura e escrita para todos os usuários (ou: chmod a+w)
+
+Configurar o Registro Automático de Logins
+
+nano /etc/profile                         # Abre o script executado a cada login — Print 2
+Adicione esta linha no final do arquivo:
+
+
+echo "<p>Usuário: $(whoami) - Login em: $(date)</p>" >> /var/www/html/index.html
+(Salve com Ctrl + O + Enter e saia com Ctrl + X).
+
+Comprovação
+Faça novos logins via SSH (buzz, operador) ou su - (root).
+
+Acesse http://<IP_DA_VM> no navegador (porta padrão 80) e tire o print mostrando o histórico atualizado automaticamente.
+
+Observações para a Prova
+chmod 666: Necessário porque o arquivo pertence ao root; sem permissão de escrita para outros usuários, o echo >> falha quando usuários comuns fazem login.
+
+>>: Acrescenta cada novo login no final do arquivo preservando o histórico anterior.
+
+/var/www/html/: Diretório padrão de publicação do Apache2 no Debian.

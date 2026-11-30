@@ -1,0 +1,45 @@
+Fórum Público para Compartilhamento da Atividade da Semana 17 - GNU Core Utils
+Faça o download do código-fonte do GNU CoreUtils, versão 9.10, configure o ambiente de compilação e compile o pacote.
+
+Altere o código-fonte do comando hostname para que, antes na saída padrão, seja exibida a seguinte mensagem:
+
+Nome do Host: <nome do host>
+
+Após realizar a modificação, recompile o programa e substitua a versão atualmente instalada pela versão personalizada.
+
+Ao final da atividade, apresente evidências da execução do novo comando. 
+
+RESPOSTA: 
+
+Resumo Atualizado (Padrão dos Slides)
+Baixar e descompactar (como usuário comum buzz)
+
+cd ~
+wget https://ftp.gnu.org/gnu/coreutils/coreutils-9.10.tar.xz
+tar -xf coreutils-9.10.tar.xz
+cd coreutils-9.10
+
+Instalar dependências (como root)
+
+su -
+apt update
+apt install gcc git build-essential xz-utils
+apt build-dep coreutils
+exit                                              # Volta para o usuário buzz
+(Obs.: se o apt build-dep acusar falta de deb-src, o build-essential já resolve a compilação).
+
+Configurar, compilar e editar (como usuário comum buzz)
+
+./configure --enable-install-program=hostname     # Sem precisar de FORCE_UNSAFE_CONFIGURE
+make -j8                                          # Compila usando os 8 núcleos (ou apenas: make)
+nano src/hostname.c                               # Troca puts (hostname); por printf ("Nome do Host: %s\n", hostname);
+make -j8                                          # Recompila com a alteração
+./src/hostname                                    # Testa o novo binário antes de instalar
+
+Substituir no sistema e testar (como root)
+
+su -
+cd /home/buzz/coreutils-9.10
+which hostname                                    # Mostra o caminho original (/usr/bin/hostname)
+cp ./src/hostname $(which hostname)               # Substitui o executável do sistema
+hostname                                          # Confirma a saída: Nome do Host: avaliacao

@@ -1,0 +1,58 @@
+Fórum Público para Compartilhamento da Atividade da Semana 17 - Docker Parte II
+Utilizando o comando docker exec, acesse os três containers em execução e altere suas respectivas páginas HTML, acrescentando a seguinte frase:
+
+Página – Versão 02
+
+Para acessar o terminal de um container em execução, utilize a seguinte sintaxe:
+
+docker exec -it nome_do_container /bin/bash
+Onde:
+
+exec: executa um comando em um container em execução;
+
+-i: mantém a entrada padrão aberta;
+
+-t: disponibiliza um terminal interativo;
+
+nome_do_container: nome ou identificador do container;
+
+/bin/bash: inicia o interpretador de comandos Bash. Caso não esteja disponível, utilize /bin/sh.
+
+As informações anteriores, incluindo a imagem, o nome do estudante, a data e os textos de identificação, deverão ser mantidas.
+
+As alterações deverão ser realizadas diretamente nos containers existentes, sem removê-los, recriá-los ou interromper sua execução.
+
+Comprovação da atividade
+Ao final, poste capturas de tela (prints) que demonstre as três páginas HTML atualizadas, sendo acessadas simultaneamente, lado a lado, no navegador, apresentando a frase Página – Versão 02.
+
+RESPOSTA:
+
+Identificar os Containers em Execução (como root)
+
+docker ps                                           # Lista o CONTAINER ID e o NAMES dos 3 containers ativos
+
+Acessar e Atualizar cada Container (sem parar ou recriar)Repita os comandos abaixo para cada um dos três containers (site-a, site-b e site-c), trocando <ID_OU_NOME>:
+
+docker exec -it <ID_OU_NOME> /bin/bash              # Abre um terminal interativo dentro do container
+ls                                                  # Confirma o arquivo index.html em /var/www/html
+echo "<p>Página – Versão 02</p>" >> index.html      # Acrescenta a nova frase no final sem apagar o conteúdo anterior
+cat index.html                                      # Confirma que a linha foi adicionada
+exit                                                # Sai do container mantendo-o em execução
+
+Observações para a Prova
+docker exec -it <id> /bin/bash: Executa um comando dentro de um container já ligado (-i mantém a entrada aberta, -t abre o terminal interativo). 
+
+Se o /bin/bash não existir na imagem, usa-se /bin/sh.
+
+>> vs >: O >> acrescenta texto no final do arquivo; o > apaga tudo e sobrescreve.
+
+Extra: Como usar o nano dentro do container?
+
+Como um container virtualiza apenas o processo e suas dependências essenciais, a imagem php:apache vem bem enxuta — sem editores de texto pré-instalados. Porém, como ela é baseada em Debian, ela tem o gerenciador apt.   Se você quiser abrir o arquivo no nano dentro do container, basta instalá-lo lá dentro após rodar o docker exec:
+
+apt update
+apt install -y nano
+nano index.html
+(Salve com Ctrl + O + Enter, saia do editor com Ctrl + X e saia do container com exit).
+
+Detalhe importante: Como cada container é isolado, instalar o nano dentro do Container A só instala nele — os Containers B e C continuam sem o nano, e se você apagar o Container A e criar um novo a partir da imagem site-a, o nano também some.

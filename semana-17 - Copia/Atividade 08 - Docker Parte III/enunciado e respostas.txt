@@ -1,0 +1,34 @@
+Fórum Público para Compartilhamento da Atividade da Semana 17 - Docker Parte III
+No seu servidor virtual, encerre a execução de todos os containers Docker criados durante a revisão.
+
+Em seguida, remova os containers e exclua todas as imagens Docker utilizadas na atividade, liberando o espaço de armazenamento ocupado no disco local.
+
+Comprovação da atividade
+Ao final, poste capturas de tela (prints) do terminal que comprovem a ausência de containers e imagens, utilizando os comandos docker ps -a e docker images.
+
+Atenção: não desinstale o Docker do sistema operacional. 
+
+RESPOSTA:
+
+Encerrar e Remover Todos os Containers (como root)
+Modo passo a passo:
+
+docker stop $(docker ps -aq)       # Encerra todos os containers em execução
+docker rm $(docker ps -aq)         # Remove todos os containers parados
+(Atalho forçado: docker rm -f $(docker ps -aq) para e remove todos os containers de uma só vez).
+
+Remover Todas as Imagens Docker
+
+docker rmi -f $(docker images -q)  # Exclui todas as imagens locais para liberar espaço em disco
+
+Comprovação (Print da Atividade)
+
+docker ps -a                       # Deve retornar vazio (sem containers ativos ou parados)
+docker images                      # Deve retornar vazio (sem imagens armazenadas)
+
+Observações para a Prova
+Ordem obrigatória: Remova os containers antes de apagar as imagens (docker rmi), pois o Docker não apaga imagens em uso.
+
+Flags úteis: -a (all — inclui parados), -q (quiet — retorna apenas os IDs para passar a outro comando) e -f (force — força a remoção).
+
+Atenção: Não desinstalar o pacote docker.io — a limpeza remove apenas containers e imagens.
