@@ -50,7 +50,7 @@ Ainda dentro da pasta siteA, crie o Dockerfile (com D maiúsculo):
 
 nano Dockerfile
 Conteúdo do Dockerfile:
-DockerfileFROM php:apache
+FROM php:apache
 COPY . /var/www/html
 (Salve com Ctrl + O + Enter e saia com Ctrl + X).
 
