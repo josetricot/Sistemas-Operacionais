@@ -11,35 +11,29 @@ Ao final da atividade, apresente evidências da execução do novo comando.
 
 RESPOSTA: 
 
-Resumo Atualizado (Padrão dos Slides)
-Baixar e descompactar (como usuário comum buzz)
+Baixar e descompactarUsuário: buzz (comum) | Onde estar: /home/buzz (~)
+cd ~ # Vai para a pasta pessoal do usuário (/home/buzz)
+wget https://ftp.gnu.org/gnu/coreutils/coreutils-9.10.tar.xz    # Baixa o código-fonte compactado para a pasta atual
+tar -xf coreutils-9.10.tar.xz                                   # Descompacta o arquivo, criando a pasta coreutils-9.10
+cd coreutils-9.10                                               # Entra na pasta do código-fonte (/home/buzz/coreutils-9.10)
 
-cd ~
-wget https://ftp.gnu.org/gnu/coreutils/coreutils-9.10.tar.xz
-tar -xf coreutils-9.10.tar.xz
-cd coreutils-9.10
+Instalar dependênciasUsuário: root | Onde estar: Qualquer pasta (o su - leva para /root e você pode rodar o apt dali mesmo, sem cd)
+su -                                         # Vira superusuário (root) para poder instalar pacotes no sistema
+apt update                                   # Atualiza a lista de pacotes disponíveis nos repositórios
+apt install gcc git build-essential xz-utils # Instala o compilador C (gcc), ferramentas de compilação e extração
+apt build-dep coreutils                      # Instala bibliotecas extras exigidas para compilar o CoreUtils
+exit                                         # Sai do root e volta para o buzz já dentro de /home/buzz/coreutils-9.10
 
-Instalar dependências (como root)
+Configurar, compilar e editarUsuário: buzz (comum) | Onde estar: /home/buzz/coreutils-9.10 (se quiser confirmar após o exit, rode pwd)
+./configure --enable-install-program=hostname # Checa o sistema, gera o Makefile e inclui o hostname na compilação
+make -j8                                      # Compila os códigos-fonte usando 8 núcleos da VM em paralelo
+nano src/hostname.c                           # Abre o código-fonte do hostname (subpasta src/) para editar o texto
+make -j8                                      # Recompila aplicando a alteração feita no hostname.c
+./src/hostname                                # Executa o binário novo (da pasta src/) para testar antes de instalar
 
-su -
-apt update
-apt install gcc git build-essential xz-utils
-apt build-dep coreutils
-exit                                              # Volta para o usuário buzz
-(Obs.: se o apt build-dep acusar falta de deb-src, o build-essential já resolve a compilação).
-
-Configurar, compilar e editar (como usuário comum buzz)
-
-./configure --enable-install-program=hostname     # Sem precisar de FORCE_UNSAFE_CONFIGURE
-make -j8                                          # Compila usando os 8 núcleos (ou apenas: make)
-nano src/hostname.c                               # Troca puts (hostname); por printf ("Nome do Host: %s\n", hostname);
-make -j8                                          # Recompila com a alteração
-./src/hostname                                    # Testa o novo binário antes de instalar
-
-Substituir no sistema e testar (como root)
-
-su -
-cd /home/buzz/coreutils-9.10
-which hostname                                    # Mostra o caminho original (/usr/bin/hostname)
-cp ./src/hostname $(which hostname)               # Substitui o executável do sistema
-hostname                                          # Confirma a saída: Nome do Host: avaliacao
+Substituir no sistema e testarUsuário: root | Onde estar: /home/buzz/coreutils-9.10 (aqui precisa do cd, porque o su - te joga para /root e o cp usa o caminho relativo ./src/hostname)
+su -                                # Vira root para ter permissão de alterar executáveis do sistema
+cd /home/buzz/coreutils-9.10        # Volta para a pasta do buzz onde está o binário compilado
+which hostname                      # Descobre o caminho completo do comando original (ex: /usr/bin/hostname)
+cp ./src/hostname $(which hostname) # Copia o seu binário personalizado por cima do original do sistema
+hostname                            # Executa o comando globalmente para comprovar a nova saída
